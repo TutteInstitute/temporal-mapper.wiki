@@ -18,7 +18,7 @@ temporal_mapper.TemporalGraph(time, data, clusterer)
             data: ndarray
                 data array (n dim)
             clusterer: sklearn clusterer
-                the clusterer to use for the slice-wise clustering, must accept sample_weights
+                the clusterer to use for the slice-wise clustering, optionally accepts sample_weights
             N_checkpoints: int
                 number of time-points at which to cluster
             checkpoints: arraylike
