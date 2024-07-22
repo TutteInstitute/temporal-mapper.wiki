@@ -1,0 +1,52 @@
+TemporalGraph API Reference
+===========================
+temporal_mapper.TemporalGraph(time, data, clusterer)
+    The TemporalGraph object stores all the data and preprocessing associated to the temporal mapper graph, with semantic data ``data`` and 
+    timestamps ``time``. Clustering is performed using an sklearn clusterer ``clusterer``, which can optionally support weighted points.
+
+    Attributes:
+        G: networkx.classes.Digraph(Graph)
+            The temporal graph itself.
+        density: ndarray
+            The f-density \rho for each data point.
+    Parameters:       
+            time: ndarray
+                time array (1 dim)
+            data: ndarray
+                data array (n dim)
+            clusterer: sklearn clusterer
+                the clusterer to use for the slice-wise clustering, must accept sample_weights
+            N_checkpoints: int
+                number of time-points at which to cluster
+            checkpoints: arraylike
+                array of time-points at which to cluster
+            overlap: float
+                A float in (0,1) which specifies the ``g`` parameter (see README)
+            resolution: float
+                Determines the distance around each point which we use as a neighbourhood for 
+                determining the f-rate. If you get a warning about isolated points, you should
+                increase this parameter. If you plot the density and it is not very smooth
+                you can increase this parameter.
+            show_outliers: bool
+                If true, include unclustered points in the graph
+            slice_method: str
+                One of 'time' or 'data'. If time, generates N_checkpoints evenly spaced in time. If data,
+                generates N_checkpoints such that there are equal amounts of data between the points. 
+            rate_sensitivity: float
+                A positive float, or -1. The rate parameter is raised to this parameter, so higher numbers
+                means that the algorithm is more sensitive to changes in rate. If ``rate_sensivity == -1``, 
+                then the rate parameter is taken log2. 
+            kernel: function
+                A function with signature ``f(t0, t, density, binwidth, epsilon=0.01, params=None)``.
+                Two options are included in weighted_clustering.py, ``weighted_clustering.square`` and 
+                ``weighted_clustering.gaussian``.
+            kernel_parameters: tuple or None,
+                Passed to `kernel` as params kwarg.
+            verbose: bool
+                Does what you expect.
+    
+    Methods:
+        build():
+            Run the fuzzy mapper algorithm to construct the temporal graph.
+        get_vertex_data(str node):
+            Returns the index of elements of ``data`` which are in vertex ``node``.
