@@ -1,4 +1,4 @@
-TemporalGraph API Reference
+TemporalGraph
 ===========================
 temporal_mapper.TemporalGraph(time, data, clusterer)
     The TemporalGraph object stores all the data and preprocessing associated to the temporal mapper graph, with semantic data ``data`` and 
@@ -50,3 +50,25 @@ temporal_mapper.TemporalGraph(time, data, clusterer)
             Run the fuzzy mapper algorithm to construct the temporal graph.
         get_vertex_data(str node):
             Returns the index of elements of ``data`` which are in vertex ``node``.
+
+Utilities
+===========================
+temporal_mapper.utilities.time_semantic_plot(TemporalGraph, semantic_axis)
+    Create a time-semantic plot of the graph ``TemporalGraph.G``. 
+
+    Parameters:
+        TemporalGraph: temporal_mapper.TemporalGraph
+            The temporal graph object to plot.
+        semantic_axis: ndarray
+            Array of shape ``(n_samples,)`` with the 1D semantic data to use in the plot. 
+        ax: matplotlib.axes (optional, default=None)
+            Matplotlib axis to draw on
+        vertices: list (optional, default=None)
+            List of nodes in TG.G to include in the plot.
+        label_edges: bool (optional, default=False)
+            If true, include text labels of the edge weight on top of edges.
+        edge_scaling: float (optional, default = 1)
+            Scales the thickness of edges, larger is thicker.
+        
+
+        
