@@ -5,11 +5,14 @@ temporal_mapper.TemporalGraph(time, data, clusterer)
     timestamps ``time``. Clustering is performed using an sklearn clusterer ``clusterer``, which can optionally support weighted points.
 
     Attributes:
+
         G: networkx.classes.Digraph(Graph)
             The temporal graph itself.
         density: ndarray
             The f-density \rho for each data point.
-    Parameters:       
+
+    Parameters: 
+      
             time: ndarray
                 time array (1 dim)
             data: ndarray
@@ -46,6 +49,7 @@ temporal_mapper.TemporalGraph(time, data, clusterer)
                 Does what you expect.
     
     Methods:
+
         build():
             Run the fuzzy mapper algorithm to construct the temporal graph.
         get_vertex_data(str node):
@@ -57,6 +61,7 @@ temporal_mapper.utilities.time_semantic_plot(TemporalGraph, semantic_axis)
     Create a time-semantic plot of the graph ``TemporalGraph.G``. 
 
     Parameters:
+
         TemporalGraph: temporal_mapper.TemporalGraph
             The temporal graph object to plot.
         semantic_axis: ndarray
@@ -69,6 +74,27 @@ temporal_mapper.utilities.time_semantic_plot(TemporalGraph, semantic_axis)
             If true, include text labels of the edge weight on top of edges.
         edge_scaling: float (optional, default = 1)
             Scales the thickness of edges, larger is thicker.
-        
+         
+    Returns: matplotlib.axes
 
-        
+temporal_mapper.utilities.centroid_datamap(TemporalGraph)
+   Plot the temporal graph in 2d with vertices at their cluster centroids.
+
+   Parameters:
+
+        TemporalGraph: temporal_mapper.TemporalGraph
+            The temporal graph object to plot.
+        ax: matplotlib.axes (optional, default=None)
+            Matplotlib axis to draw on
+        node_colouring: ``'desaturate'`` or ``'override'`` (optional, default='desaturate')
+            Determines how to incorporate temporal information in the color. 
+            The desaturate option will take the semantic colouring from datamapplot and desaturate points that are further back in time.
+            The override option will throw away the semantic colouring and colour points only based on their time value.
+        vertices: list (optional, default=None)
+            List of nodes in TG.G to include in the plot.
+        label_edges: bool (optional, default=False)
+            If true, include text labels of the edge weight on top of edges.
+        edge_scaling: float (optional, default = 1)
+            Scales the thickness of edges, larger is thicker.
+
+   Returns: matplotlib.axes
