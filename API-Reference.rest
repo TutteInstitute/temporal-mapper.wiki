@@ -25,11 +25,8 @@ temporal_mapper.TemporalGraph(time, data, clusterer)
                 array of time-points at which to cluster
             overlap: float
                 A float in (0,1) which specifies the ``g`` parameter (see README)
-            resolution: float
-                Determines the distance around each point which we use as a neighbourhood for 
-                determining the f-rate. If you get a warning about isolated points, you should
-                increase this parameter. If you plot the density and it is not very smooth
-                you can increase this parameter.
+            neighbours: float
+                The number of nearest neighbours to use in the density computation.
             show_outliers: bool
                 If true, include unclustered points in the graph
             slice_method: str
