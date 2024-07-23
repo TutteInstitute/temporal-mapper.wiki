@@ -1,7 +1,7 @@
-TemporalGraph
+TemporalMapper
 ===========================
-temporal_mapper.TemporalGraph(time, data, clusterer)
-    The TemporalGraph object stores all the data and preprocessing associated to the temporal mapper graph, with semantic data ``data`` and 
+temporal_mapper.TemporalMapper(time, data, clusterer)
+    The TemporalMapper object stores all the data and preprocessing associated to the temporal mapper graph, with semantic data ``data`` and 
     timestamps ``time``. Clustering is performed using an sklearn clusterer ``clusterer``, which can optionally support weighted points.
 
     Attributes:
