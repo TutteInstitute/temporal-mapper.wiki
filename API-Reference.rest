@@ -71,6 +71,10 @@ temporal_mapper.utilities.time_semantic_plot(TemporalGraph, semantic_axis)
             If true, include text labels of the edge weight on top of edges.
         edge_scaling: float (optional, default = 1)
             Scales the thickness of edges, larger is thicker.
+        bundle: bool (optional, default=True)
+            If true, bundle the edges of the graph using datashader's hammer_bundle function.
+        print_params: bool (optional, default=False)
+            If true, print extra information about the parameters of TemporalMapper on the plot.
          
     Returns: matplotlib.axes
 
@@ -93,5 +97,9 @@ temporal_mapper.utilities.centroid_datamap(TemporalGraph)
             If true, include text labels of the edge weight on top of edges.
         edge_scaling: float (optional, default = 1)
             Scales the thickness of edges, larger is thicker.
+        bundle: bool (optional, default=True)
+            If true, bundle the edges of the graph using datashader's hammer_bundle function.
+        print_params: bool (optional, default=False)
+            If true, print extra information about the parameters of TemporalMapper on the plot.
 
    Returns: matplotlib.axes
