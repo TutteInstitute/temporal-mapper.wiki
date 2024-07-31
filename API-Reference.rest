@@ -59,7 +59,7 @@ temporal_mapper.utilities.time_semantic_plot(TemporalGraph, semantic_axis)
 
     Parameters:
 
-        TemporalGraph: temporal_mapper.TemporalGraph
+        TemporalMapper: temporal_mapper.TemporalMapper
             The temporal graph object to plot.
         semantic_axis: ndarray
             Array of shape ``(n_samples,)`` with the 1D semantic data to use in the plot. 
@@ -83,7 +83,7 @@ temporal_mapper.utilities.centroid_datamap(TemporalGraph)
 
    Parameters:
 
-        TemporalGraph: temporal_mapper.TemporalGraph
+        TemporalMapper: temporal_mapper.TemporalMapper
             The temporal graph object to plot.
         ax: matplotlib.axes (optional, default=None)
             Matplotlib axis to draw on
